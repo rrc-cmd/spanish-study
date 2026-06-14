@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanish 1 — Practice Exams</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --red: #f85149;
+  --yellow: #d29922;
+  --blue: #58a6ff;
+  --purple: #bc8cff;
+  --orange: #ffa657;
+  --r: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; min-height: 100vh; }
+
+/* ── HEADER ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 24px 0;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.flag { font-size: 28px; }
+.header-titles h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.header-titles p { color: var(--muted); font-size: 13px; }
+
+/* ── EXAM TABS ── */
+.exam-tabs {
+  display: flex;
+  gap: 4px;
+}
+.tab {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--text); border-bottom-color: var(--blue); }
+
+/* ── MAIN ── */
+#main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+
+/* ── EXAM INTRO ── */
+.exam-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.exam-intro h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.exam-intro p { color: var(--muted); font-size: 13px; }
+.exam-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.meta-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--surface2);
+  color: var(--muted);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+}
+.score-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  text-align: center;
+  min-width: 80px;
+  line-height: 1;
+}
+.score-display span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+/* ── SECTION DIVIDER ── */
+.section-div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+.section-div .label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.section-div::before, .section-div::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── QUESTION CARD ── */
+.qcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  transition: border-color .2s;
+}
+.qcard.answered-correct { border-color: rgba(63,185,80,.4); }
+.qcard.answered-wrong { border-color: rgba(248,81,73,.4); }
+.qnum {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.qtext {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+.qtext .blank {
+  display: inline-block;
+  border-bottom: 2px solid var(--blue);
+  min-width: 80px;
+  color: var(--blue);
+  font-style: italic;
+  padding: 0 4px;
+}
+
+/* ── MULTIPLE CHOICE ── */
+.choices { display: flex; flex-direction: column; gap: 7px; }
+.choice {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.choice-letter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 18px;
+}
+.choice:hover:not(:disabled) { border-color: #555; background: #2a2f38; }
+.choice.correct { background: rgba(63,185,80,.12) !important; border-color: var(--green) !important; color: var(--green) !important; }
+.choice.correct .choice-letter { color: var(--green); }
+.choice.wrong { background: rgba(248,81,73,.12) !important; border-color: var(--red) !important; color: var(--red) !important; }
+.choice.wrong .choice-letter { color: var(--red); }
+.choice.missed { background: rgba(63,185,80,.05) !important; border-color: rgba(63,185,80,.3) !important; color: rgba(63,185,80,.6) !important; }
+
+/* ── FILL IN THE BLANK ── */
+.fill-wrap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fill-input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  min-width: 160px;
+  outline: none;
+  transition: border-color .15s;
+}
+.fill-input:focus { border-color: var(--blue); }
+.fill-input.correct { border-color: var(--green) !important; background: rgba(63,185,80,.1) !important; color: var(--green) !important; }
+.fill-input.wrong { border-color: var(--red) !important; background: rgba(248,81,73,.1) !important; color: var(--red) !important; }
+.check-btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--blue);
+  color: #0d1117;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.check-btn:hover { opacity: .85; }
+.check-btn:disabled { opacity: .4; cursor: default; }
+
+/* ── MATCHING ── */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+@media (max-width: 520px) { .match-grid { grid-template-columns: 1fr; } }
+.match-col { display: flex; flex-direction: column; gap: 7px; }
+.match-term {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.match-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--blue);
+  min-width: 18px;
+}
+.match-option {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .15s;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+.match-letter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 18px;
+}
+.match-option:hover:not(:disabled) { border-color: #555; }
+.match-option.selected { border-color: var(--blue); background: rgba(88,166,255,.08); }
+.match-option.correct { background: rgba(63,185,80,.12) !important; border-color: var(--green) !important; color: var(--green) !important; }
+.match-option.correct .match-letter { color: var(--green); }
+.match-option.wrong { background: rgba(248,81,73,.12) !important; border-color: var(--red) !important; color: var(--red) !important; }
+.match-option.wrong .match-letter { color: var(--red); }
+
+/* Match row styles */
+.match-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.match-term-label { font-size: 14px; color: var(--text); min-width: 180px; flex: 1; }
+.match-sel {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+  flex: 1;
+  min-width: 160px;
+}
+.match-sel:focus { border-color: var(--blue); }
+.match-sel.correct { border-color: var(--green) !important; background: rgba(63,185,80,.1) !important; color: var(--green) !important; }
+.match-sel.wrong { border-color: var(--red) !important; background: rgba(248,81,73,.1) !important; color: var(--red) !important; }
+.match-check-btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--blue);
+  color: #0d1117;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: opacity .15s;
+}
+.match-check-btn:hover { opacity: .85; }
+.match-check-btn:disabled { opacity: .4; cursor: default; }
+
+/* ── SER ESTAR TABLE ── */
+.table-q { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table-q th { text-align: left; padding: 8px 12px; background: var(--surface2); font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.table-q td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.table-q tr:last-child td { border-bottom: none; }
+.table-select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+}
+.table-select.correct { border-color: var(--green); background: rgba(63,185,80,.1); color: var(--green); }
+.table-select.wrong { border-color: var(--red); background: rgba(248,81,73,.1); color: var(--red); }
+
+/* ── FEEDBACK ── */
+.feedback {
+  margin-top: 11px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: none;
+}
+.feedback.show { display: block; }
+.feedback.good { background: rgba(63,185,80,.08); color: #7ed88a; border-left: 3px solid var(--green); }
+.feedback.bad { background: rgba(248,81,73,.08); color: #f0a0a0; border-left: 3px solid var(--red); }
+
+/* ── SUBMIT BAR ── */
+.submit-bar {
+  position: sticky;
+  bottom: 0;
+  background: rgba(13,17,23,.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.progress-text { font-size: 13px; color: var(--muted); font-family: 'Space Grotesk', sans-serif; }
+.submit-btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  background: var(--green);
+  color: #0d1117;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.submit-btn:hover { opacity: .88; }
+.submit-btn:disabled { opacity: .4; cursor: default; }
+
+.hidden { display: none !important; }
+@media (max-width: 480px) { #main { padding: 20px 14px 80px; } .qcard { padding: 16px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="flag">🇪🇸</div>
+    <div class="header-titles">
+      <h1>Spanish I — Practice Finals</h1>
+      <p>3 full exams · instant feedback on every question · score at the end</p>
+    </div>
+  </div>
+  <div class="exam-tabs">
+    <button class="tab active" onclick="switchExam(1)">Exam 1</button>
+    <button class="tab" onclick="switchExam(2)">Exam 2</button>
+    <button class="tab" onclick="switchExam(3)">Exam 3</button>
+  </div>
+</header>
+
+<div id="main"></div>
+
+<div class="submit-bar">
+  <div class="progress-text" id="progress-text">Answer all questions to see your score</div>
+  <button class="submit-btn" id="submit-btn" onclick="submitExam()">Submit Exam</button>
+</div>
+
+<script>
+
+// ════════════════════════════════════════════
+// EXAM DATA
+// ════════════════════════════════════════════
+
+const EXAMS = {
+
+// ────────────────────────────────────────────
+// EXAM 1
+// ────────────────────────────────────────────
+1: {
+  title: 'Practice Exam 1',
+  subtitle: 'Greetings · Personal Info · Family · -AR Verbs · Articles',
+  sections: [
+
+    { label: 'Part A — Multiple Choice', questions: [
+      { type: 'mc', text: 'Someone you just met says "Mucho gusto." You reply:',
+        choices: ['Buenos días', 'Igualmente', 'Hasta luego', 'Me llamo Ana'],
+        answer: 1, feedback: '"Igualmente" = likewise / same here. It is the correct reply to "Mucho gusto" (Nice to meet you).' },
+
+      { type: 'mc', text: '¿Cómo te llamas? → The correct answer is:',
+        choices: ['Te llamas Marta.', 'Se llama Marta.', 'Me llamo Marta.', 'Es Marta.'],
+        answer: 2, feedback: '"¿Cómo te llamas?" = What is YOUR name? Answer with "Me llamo..." (I call myself). "Te llamas" would be answering in the wrong person.' },
+
+      { type: 'mc', text: 'Your teacher walks in. You greet her formally: "Buenos días, ¿cómo _____ usted?"',
+        choices: ['estás', 'está', 'eres', 'son'],
+        answer: 1, feedback: 'With "usted" (formal), use ESTÁ (from ESTAR). "¿Cómo estás?" is informal (tú). Always match the verb to the subject.' },
+
+      { type: 'mc', text: 'My friend Sofía is from Argentina. She is: "Sofía es ______."',
+        choices: ['argentino', 'argentinos', 'argentina', 'argentinas'],
+        answer: 2, feedback: 'Sofía is feminine and singular, so the nationality adjective must be feminine singular: argentina. Nationalities agree in gender and number.' },
+
+      { type: 'mc', text: '"El hijo de mi tío" is my:',
+        choices: ['nieto', 'primo', 'hermano', 'abuelo'],
+        answer: 1, feedback: 'The son of your uncle = your cousin = tu PRIMO. Nieto = grandson. Hermano = brother. Abuelo = grandfather.' },
+
+      { type: 'mc', text: 'Which article is correct? "_____ casas" (the houses)',
+        choices: ['el', 'la', 'los', 'las'],
+        answer: 3, feedback: '"Casa" ends in -a → feminine. "Casas" is plural. Feminine plural definite article = LAS. "las casas."' },
+
+      { type: 'mc', text: 'Los estudiantes _______ mucho en la clase. (escuchar)',
+        choices: ['escucho', 'escuchas', 'escucha', 'escuchan'],
+        answer: 3, feedback: '"Los estudiantes" = ellos = they. For -AR verbs, ellos/Uds. form = stem + -AN. escuch + an = ESCUCHAN.' },
+
+      { type: 'mc', text: '¿Cuál es la fecha de hoy? → The correct answer is:',
+        choices: ['Hoy es lunes.', 'Hoy es el 10 de marzo.', 'Hace frío hoy.', 'Hoy es invierno.'],
+        answer: 1, feedback: '"¿Cuál es la FECHA?" asks for the DATE (number + month). "Hoy es el 10 de marzo." Days of the week answer "¿Qué DÍA es hoy?" instead.' },
+    ]},
+
+    { label: 'Part B — Fill in the Blank', questions: [
+      { type: 'fill', text: '¿De dónde _______? (tú — from, using SER)',
+        answer: 'eres', alternates: ['eres'],
+        feedback: '"¿De dónde ERES?" = Where are you from? (tú form of SER). Origin always uses SER, not ESTAR.' },
+
+      { type: 'fill', text: 'Yo _______ dieciséis años. (TENER — age)',
+        answer: 'tengo', alternates: ['tengo'],
+        feedback: 'Age in Spanish = TENER. "Yo TENGO dieciséis años." Never use SER for age — it sounds very wrong to a native speaker!' },
+
+      { type: 'fill', text: 'Nosotros _______ a la escuela todos los días. (IR)',
+        answer: 'vamos', alternates: ['vamos'],
+        feedback: 'Nosotros + IR = VAMOS. IR is irregular. All forms: voy, vas, va, vamos, van.' },
+
+      { type: 'fill', text: 'Mi hermana _______ la ropa antes de salir. (llevar)',
+        answer: 'lleva', alternates: ['lleva'],
+        feedback: '"Mi hermana" = ella. -AR verb ella form = stem + -A. llev + a = LLEVA.' },
+
+      { type: 'fill', text: '¿Cuándo es tu cumpleaños? → Es _______ 15 de mayo.',
+        answer: 'el', alternates: ['El', 'el'],
+        feedback: 'Dates in Spanish: Es EL [number] de [month]. Always use the definite article EL before the date number.' },
+    ]},
+
+    { label: 'Part C — Matching: Greetings', questions: [
+      { type: 'match',
+        pairs: [
+          { term: '1. Mucho gusto', match: 'Nice to meet you' },
+          { term: '2. Hasta luego', match: 'See you later' },
+          { term: '3. Buenas tardes', match: 'Good afternoon' },
+          { term: '4. ¿Cómo estás?', match: 'How are you?' },
+          { term: '5. Encantado/a', match: 'Delighted to meet you' },
+        ],
+        feedback: 'Great work! These greetings are essential for the interpersonal section of your exam.' }
+    ]},
+
+    { label: 'Part D — Multiple Choice: -AR Verbs', questions: [
+      { type: 'mc', text: 'Tú _______ la televisión por la noche. (mirar)',
+        choices: ['miro', 'mira', 'miras', 'miramos'],
+        answer: 2, feedback: 'Tú form of -AR verbs = stem + -AS. mir + as = MIRAS. "Tú miras la televisión."' },
+
+      { type: 'mc', text: 'Luis y yo _______ buenas notas en historia. (sacar)',
+        choices: ['sacan', 'sacamos', 'sacas', 'saca'],
+        answer: 1, feedback: '"Luis y yo" = nosotros = we. -AR nosotros form = stem + -AMOS. sac + amos = SACAMOS.' },
+
+      { type: 'mc', text: 'Which sentence is correct?',
+        choices: ['Yo caminas al parque.', 'Tú camino al parque.', 'Ella camina al parque.', 'Nosotros camina al parque.'],
+        answer: 2, feedback: '"Ella camina" = ella form of caminar. stem (camin) + -a = camina. All other options mix up the subject and verb ending.' },
+    ]},
+  ]
+},
+
+// ────────────────────────────────────────────
+// EXAM 2
+// ────────────────────────────────────────────
+2: {
+  title: 'Practice Exam 2',
+  subtitle: 'Time · Ser vs. Estar · Reflexives · -ER/-IR Verbs · Food',
+  sections: [
+
+    { label: 'Part A — SER vs. ESTAR', questions: [
+      { type: 'ser-estar',
+        rows: [
+          { sentence: 'La película _______ aburrida. (It is a boring movie — its nature)', answer: 'es', feedback: 'Description of a movie\'s nature → SER. "La película ES aburrida."' },
+          { sentence: 'Los chicos _______ aburridos. (The boys are bored — their emotion)', answer: 'están', feedback: 'A feeling/emotion right now → ESTAR. "Los chicos ESTÁN aburridos."' },
+          { sentence: 'Mi amiga _______ de México. (origin)', answer: 'es', feedback: 'Origin → SER. "Mi amiga ES de México." Where you\'re FROM = SER.' },
+          { sentence: 'Mi amiga _______ en Texas ahora. (location right now)', answer: 'está', feedback: 'Location right now → ESTAR. "Mi amiga ESTÁ en Texas ahora."' },
+          { sentence: 'Yo _______ estudiante. (occupation/identity)', answer: 'soy', feedback: 'Occupation / identity → SER. "Yo SOY estudiante."' },
+          { sentence: 'Mi hermano _______ enfermo hoy. (temporary condition)', answer: 'está', feedback: 'Temporary condition → ESTAR. "Mi hermano ESTÁ enfermo." He could get better, so it\'s temporary.' },
+          { sentence: 'Tú _______ muy simpática. (personality trait)', answer: 'eres', feedback: 'Personality → SER. "Tú ERES muy simpática." A personality trait is a permanent description.' },
+          { sentence: 'Nosotros _______ contentos hoy. (feeling/emotion)', answer: 'estamos', feedback: 'Feeling/emotion that can change → ESTAR. "Nosotros ESTAMOS contentos hoy."' },
+        ]
+      }
+    ]},
+
+    { label: 'Part B — Fill in the Blank: -ER and -IR Verbs', questions: [
+      { type: 'fill', text: 'Yo _______ mucha pizza. (comer)',
+        answer: 'como', alternates: ['como'],
+        feedback: 'YO + -ER verb = stem + -O. com + o = COMO. "Yo como mucha pizza."' },
+
+      { type: 'fill', text: 'Ellos _______ en Nueva York. (vivir)',
+        answer: 'viven', alternates: ['viven'],
+        feedback: 'ELLOS + -IR verb = stem + -EN. viv + en = VIVEN. "Ellos viven en Nueva York."' },
+
+      { type: 'fill', text: 'Nosotros _______ los libros en clase. (leer)',
+        answer: 'leemos', alternates: ['leemos'],
+        feedback: 'NOSOTROS + -ER verb = stem + -EMOS. le + emos = LEEMOS. "Nosotros leemos los libros."' },
+
+      { type: 'fill', text: '¿Tú _______ un regalo de tu abuela? (recibir)',
+        answer: 'recibes', alternates: ['recibes'],
+        feedback: 'TÚ + -IR verb = stem + -ES. recib + es = RECIBES. "¿Tú recibes un regalo?"' },
+    ]},
+
+    { label: 'Part C — Multiple Choice: Telling Time', questions: [
+      { type: 'mc', text: 'How do you say 7:45 in Spanish?',
+        choices: ['Son las siete y cuarenta y cinco.', 'Son las ocho menos cuarto.', 'Es la siete menos cuarto.', 'Son las siete y media.'],
+        answer: 1, feedback: '7:45 = 15 minutes BEFORE 8:00 → "Son las ocho menos cuarto." Menos = minus/to. Cuarto = quarter (15 min).' },
+
+      { type: 'mc', text: 'How do you say 1:30?',
+        choices: ['Son las una y media.', 'Son las dos menos media.', 'Es la una y media.', 'Es la una y treinta.'],
+        answer: 2, feedback: '1:30 = "Es la UNA y media." 1-something always uses ES LA (singular), not SON LAS. Media = half = 30 minutes.' },
+
+      { type: 'mc', text: '"Son las tres y cuarto" means:',
+        choices: ['3:45', '4:15', '3:15', '2:45'],
+        answer: 2, feedback: '"Son las tres y cuarto" = three + quarter = 3:15. Y = plus/and/past. Cuarto = 15 minutes.' },
+
+      { type: 'mc', text: '¿A qué hora empieza la clase? → "_____ las nueve."',
+        choices: ['Son', 'Es', 'Están', 'Hay'],
+        answer: 0, feedback: '"Las nueve" = 9:00. Any hour other than 1:00 uses SON LAS. "Son las nueve."' },
+    ]},
+
+    { label: 'Part D — Multiple Choice: Reflexive Verbs', questions: [
+      { type: 'mc', text: 'Yo siempre _______ tarde. (acostarse)',
+        choices: ['se acuesto', 'me acuesto', 'te acuesto', 'nos acuesto'],
+        answer: 1, feedback: 'YO + reflexive = ME. acostarse yo form: me + acuesto = ME ACUESTO. "Yo siempre me acuesto tarde."' },
+
+      { type: 'mc', text: 'Carmen y Marta _______ el pelo cada mañana. (peinarse)',
+        choices: ['lavarse', 'se bañan', 'se duermen', 'se peinan'],
+        answer: 3, feedback: '"Carmen y Marta" = ellas → reflexive pronoun SE. peinar ellas form = peinan. Together: SE PEINAN.' },
+
+      { type: 'mc', text: 'Nosotros _______ los dientes. (cepillarse)',
+        choices: ['se cepillamos', 'nos peinamos', 'nos cepillamos', 'cepillarnos'],
+        answer: 2, feedback: 'NOSOTROS + reflexive = NOS. cepillar nosotros = cepillamos. Together: NOS CEPILLAMOS. Never "se cepillamos" — se is for él/ella/ellos.' },
+
+      { type: 'mc', text: '¿A qué hora _______ tú para la escuela? (despertarse)',
+        choices: ['se despierta', 'te despertas', 'te despiertas', 'me despierto'],
+        answer: 2, feedback: 'TÚ + reflexive = TE. despertarse (e→ie stem change): despertar → despiert → te despiertas. Note the stem change!' },
+    ]},
+
+    { label: 'Part E — Matching: Food Vocabulary', questions: [
+      { type: 'match',
+        pairs: [
+          { term: '1. el tocino', match: 'bacon' },
+          { term: '2. el pastel', match: 'pie / pastry' },
+          { term: '3. los frijoles', match: 'beans' },
+          { term: '4. tengo sed', match: 'I am thirsty' },
+          { term: '5. la merienda', match: 'snack' },
+        ],
+        feedback: 'These food terms come directly from your Unit 4 vocabulary list!' }
+    ]},
+  ]
+},
+
+// ────────────────────────────────────────────
+// EXAM 3
+// ────────────────────────────────────────────
+3: {
+  title: 'Practice Exam 3',
+  subtitle: 'Full Final Review — All Units Combined',
+  sections: [
+
+    { label: 'Part A — Multiple Choice: Mixed Grammar', questions: [
+      { type: 'mc', text: 'Yo _______ de Las Vegas. (SER — origin)',
+        choices: ['estoy', 'soy', 'tengo', 'voy'],
+        answer: 1, feedback: 'Origin → SER. Yo form of SER = SOY. "Yo SOY de Las Vegas."' },
+
+      { type: 'mc', text: '¿Cuántos años tienes? → Yo _______ quince años.',
+        choices: ['soy', 'estoy', 'tengo', 'tengo que'],
+        answer: 2, feedback: 'Age in Spanish uses TENER. "Yo TENGO quince años." Never use SER or ESTAR for age.' },
+
+      { type: 'mc', text: 'Me _______ las papas fritas. (GUSTAR — I like fries)',
+        choices: ['gusta', 'gustan', 'gustas', 'gusto'],
+        answer: 1, feedback: '"Papas fritas" is PLURAL → use GUSTAN. "Me GUSTAN las papas fritas." If it were one item (la pizza), you\'d use gusta.' },
+
+      { type: 'mc', text: 'Yo _______ escribir la tarea. (QUERER — e→ie)',
+        choices: ['queremos', 'quero', 'quiero', 'quiere'],
+        answer: 2, feedback: 'Querer has an e→ie stem change. Yo form: quier + o = QUIERO. "Yo quiero escribir la tarea."' },
+
+      { type: 'mc', text: '_______ a beber un refresco. (I am going to drink a soda)',
+        choices: ['Tengo que', 'Voy', 'Voy a', 'Tengo'],
+        answer: 2, feedback: '"Going to" = IR + A + infinitive. Yo + IR = voy. So: VOY A beber. Tengo que = I have to (obligation).' },
+
+      { type: 'mc', text: 'Which nationality adjective is correct? "Mis hermanas son _____ (Cuban, feminine plural)"',
+        choices: ['cubano', 'cubanos', 'cubana', 'cubanas'],
+        answer: 3, feedback: 'Hermanas = feminine plural. cuba + na (f) + s (pl) = CUBANAS. Gender AND number must match the noun.' },
+    ]},
+
+    { label: 'Part B — Fill in the Blank: Verb Conjugation Challenge', questions: [
+      { type: 'fill', text: 'Rogelio siempre _______ las instrucciones. (seguir — e→i)',
+        answer: 'sigue', alternates: ['sigue'],
+        feedback: 'Seguir: e→i stem change. Él form: sig + ue → SIGUE. "Rogelio siempre sigue las instrucciones."' },
+
+      { type: 'fill', text: 'Nosotros _______ fútbol en el campo. (jugar — u→ue)',
+        answer: 'jugamos', alternates: ['jugamos'],
+        feedback: 'NOSOTROS never gets the stem change! Jugar nosotros = JUGAMOS (not "juegamos"). The stem is unchanged for nosotros.' },
+
+      { type: 'fill', text: 'Uds. _______ las llaves frecuentemente. (perder — e→ie)',
+        answer: 'pierden', alternates: ['pierden'],
+        feedback: 'Perder: e→ie stem change. Uds. form: pierd + en = PIERDEN. "Ustedes pierden las llaves frecuentemente."' },
+
+      { type: 'fill', text: 'Enrique _______ los dientes. (cepillarse)',
+        answer: 'se cepilla', alternates: ['se cepilla'],
+        feedback: 'Enrique = él → reflexive pronoun SE. cepillar él form = cepilla. Together: SE CEPILLA.' },
+
+      { type: 'fill', text: 'Yo _______ un refresco. (beber)',
+        answer: 'bebo', alternates: ['bebo'],
+        feedback: 'YO + -ER verb = stem + -O. beb + o = BEBO. "Yo bebo un refresco."' },
+    ]},
+
+    { label: 'Part C — Matching: Spanish Questions and Meanings', questions: [
+      { type: 'match',
+        pairs: [
+          { term: '1. ¿De dónde eres?', match: 'Where are you from?' },
+          { term: '2. ¿Cuántos años tienes?', match: 'How old are you?' },
+          { term: '3. ¿Dónde vives?', match: 'Where do you live?' },
+          { term: '4. ¿Cuándo es tu cumpleaños?', match: 'When is your birthday?' },
+          { term: '5. ¿Cuál es tu correo electrónico?', match: 'What is your email?' },
+        ],
+        feedback: 'These personal information questions appear in every unit. Know them cold!' }
+    ]},
+
+    { label: 'Part D — Multiple Choice: Gustar & Infinitive Expressions', questions: [
+      { type: 'mc', text: 'Me _______ la pizza y me _______ comer comida italiana.',
+        choices: ['gustan / gusta', 'gusta / gustan', 'gusta / gusta', 'gustan / gustan'],
+        answer: 2, feedback: 'Both "la pizza" (one item) and "comer" (a verb) are singular → both use GUSTA. "Me gusta la pizza y me gusta comer comida italiana."' },
+
+      { type: 'mc', text: '"I have to study for the exam." →',
+        choices: ['Voy a estudiar para el examen.', 'Tengo estudiar para el examen.', 'Tengo que estudiar para el examen.', 'Quiero estudiar para el examen.'],
+        answer: 2, feedback: '"Have to" = TENER + QUE + infinitive. "Tengo QUE estudiar." Voy a = going to. Quiero = I want to.' },
+
+      { type: 'mc', text: 'A ella _______ el café con leche.',
+        choices: ['me gusta', 'te gusta', 'le gusta', 'les gusta'],
+        answer: 2, feedback: '"A ella" = to her → use LE. "A ella LE gusta el café con leche." Le = him/her/you(Ud.).' },
+    ]},
+
+    { label: 'Part E — Fill in the Blank: Personal Info Answers', questions: [
+      { type: 'fill', text: '¿Cómo te llamas? → _______ Valentina.',
+        answer: 'Me llamo', alternates: ['Me llamo', 'me llamo'],
+        feedback: '"¿Cómo te llamas?" = What is your name? Answer: "ME LLAMO Valentina." Never "Te llamas" or "Se llama" — those are other people.' },
+
+      { type: 'fill', text: '¿Dónde vives? → _______ en Montgomery.',
+        answer: 'Vivo', alternates: ['Vivo', 'vivo'],
+        feedback: '"¿Dónde vives?" = Where do you live? Answer: "VIVO en Montgomery." First person singular of VIVIR = vivo.' },
+
+      { type: 'fill', text: '¿Cuándo es tu cumpleaños? → Es el 20 _______ agosto.',
+        answer: 'de', alternates: ['de'],
+        feedback: 'Dates: Es el [number] DE [month]. Always use DE between the number and month. "Es el 20 DE agosto."' },
+    ]},
+
+    { label: 'Part F — SER vs. ESTAR Final Challenge', questions: [
+      { type: 'mc', text: 'La clase de español _______ en el salón 203. (location)',
+        choices: ['es', 'está', 'son', 'están'],
+        answer: 1, feedback: 'Physical location → ESTAR. "La clase de español ESTÁ en el salón 203."' },
+
+      { type: 'mc', text: 'Mi madre _______ amable y paciente. (personality)',
+        choices: ['está', 'estoy', 'es', 'son'],
+        answer: 2, feedback: 'Personality traits → SER. "Mi madre ES amable y paciente." These are permanent characteristics.' },
+
+      { type: 'mc', text: 'Hoy yo no _______ bien — tengo un resfriado. (condition)',
+        choices: ['soy', 'somos', 'estoy', 'estás'],
+        answer: 2, feedback: 'Temporary condition (having a cold, not feeling well) → ESTAR. "Hoy yo ESTOY mal." The word "hoy" also signals it\'s temporary.' },
+    ]},
+  ]
+}
+
+}; // end EXAMS
+
+
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+let currentExam = 1;
+let examState = { 1: {}, 2: {}, 3: {} };
+let matchSelections = {};
+
+function getState(examN) { return examState[examN]; }
+
+
+// ════════════════════════════════════════════
+// SWITCH EXAM
+// ════════════════════════════════════════════
+function switchExam(n) {
+  currentExam = n;
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', i === n - 1);
+  });
+  renderExam(n);
+  window.scrollTo(0, 0);
+}
+
+
+// ════════════════════════════════════════════
+// RENDER EXAM
+// ════════════════════════════════════════════
+function renderExam(n) {
+  const exam = EXAMS[n];
+  const state = getState(n);
+  const main = document.getElementById('main');
+
+  let totalQ = countQuestions(exam);
+  let answered = Object.keys(state).length;
+
+  let html = `<div class="exam-intro">
+    <div>
+      <h2>${exam.title}</h2>
+      <p>${exam.subtitle}</p>
+      <div class="exam-meta">
+        <span class="meta-pill">${totalQ} questions</span>
+        <span class="meta-pill">${exam.sections.length} sections</span>
+      </div>
+    </div>
+    <div>
+      <div class="score-display" id="score-${n}">${answered > 0 ? calcScore(n) : '—'}<span>score</span></div>
+    </div>
+  </div>`;
+
+  let qIndex = 0;
+
+  exam.sections.forEach((section, si) => {
+    html += `<div class="section-div"><div class="label">${section.label}</div></div>`;
+
+    section.questions.forEach((q, qi) => {
+      const qid = `e${n}_s${si}_q${qi}`;
+
+      if(q.type === 'mc') {
+        const isAnswered = state[qid] !== undefined;
+        const wasCorrect = state[qid] === q.answer;
+        html += `<div class="qcard${isAnswered ? (wasCorrect ? ' answered-correct' : ' answered-wrong') : ''}" id="card-${qid}">
+          <div class="qnum">Question ${++qIndex}</div>
+          <div class="qtext">${q.text}</div>
+          <div class="choices" id="choices-${qid}">`;
+        const letters = ['A','B','C','D'];
+        q.choices.forEach((c, ci) => {
+          let cls = '';
+          if(isAnswered) {
+            if(ci === q.answer) cls = 'correct';
+            else if(ci === state[qid] && state[qid] !== q.answer) cls = 'wrong';
+          }
+          html += `<button class="choice ${cls}" id="choice-${qid}-${ci}" ${isAnswered ? 'disabled' : ''}>
+            <span class="choice-letter">${letters[ci]}</span>${c}
+          </button>`;
+        });
+        html += `</div>
+          <div class="feedback ${isAnswered ? 'show ' + (wasCorrect ? 'good' : 'bad') : ''}" id="fb-${qid}">
+            ${isAnswered ? (wasCorrect ? '✅ ' : '❌ ') + q.feedback : ''}
+          </div>
+        </div>`;
+      }
+
+      else if(q.type === 'fill') {
+        const isAnswered = state[qid] !== undefined;
+        const wasCorrect = state[qid] === true;
+        html += `<div class="qcard${isAnswered ? (wasCorrect ? ' answered-correct' : ' answered-wrong') : ''}" id="card-${qid}">
+          <div class="qnum">Question ${++qIndex}</div>
+          <div class="qtext">${q.text}</div>
+          <div class="fill-wrap">
+            <input class="fill-input ${isAnswered ? (wasCorrect ? 'correct' : 'wrong') : ''}"
+              id="fill-${qid}" type="text" placeholder="Type your answer..."
+              ${isAnswered ? 'disabled value="' + (wasCorrect ? q.answer : (examFillValues[qid]||'')) + '"' : ''}
+            />
+            <button class="check-btn" id="fillbtn-${qid}" ${isAnswered ? 'disabled' : ''}>Check</button>
+          </div>
+          <div class="feedback ${isAnswered ? 'show ' + (wasCorrect ? 'good' : 'bad') : ''}" id="fb-${qid}">
+            ${isAnswered ? (wasCorrect ? '✅ ' : '❌ Correct answer: <strong>' + q.answer + '</strong>. ') + q.feedback : ''}
+          </div>
+        </div>`;
+      }
+
+      else if(q.type === 'match') {
+        qIndex++;
+        const isAnswered = state[qid] !== undefined;
+        // Shuffle the definitions for the dropdowns
+        const defs = q.pairs.map(p => p.match);
+        const shuffledDefs = [...defs].sort(() => 0);  // keep order, shown as options
+        html += `<div class="qcard${isAnswered ? ' answered-correct' : ''}" id="card-${qid}">
+          <div class="qnum">Matching — ${q.pairs.length} items</div>
+          <div class="qtext">Match each Spanish term to its English meaning using the dropdown.</div>`;
+        q.pairs.forEach((p, pi) => {
+          const selId = `match-sel-${qid}-${pi}`;
+          const rowAnswered = state[qid] !== undefined;
+          const rowCorrect = rowAnswered && (state[`${qid}_r${pi}`] === true);
+          html += `<div class="match-row">
+            <span class="match-term-label">${pi+1}. ${p.term}</span>
+            <select class="match-sel ${rowAnswered ? (rowCorrect ? 'correct' : 'wrong') : ''}" id="${selId}" ${rowAnswered ? 'disabled' : ''}>
+              <option value="">— choose —</option>`;
+          defs.forEach(def => {
+            const sel = rowAnswered && def === p.match ? 'selected' : '';
+            html += `<option value="${def}" ${sel}>${def}</option>`;
+          });
+          html += `</select>
+            <div class="feedback ${rowAnswered ? 'show ' + (rowCorrect ? 'good' : 'bad') : ''}" id="fb-match-${qid}-${pi}" style="margin-top:0;flex:100%;">
+              ${rowAnswered ? (rowCorrect ? '✅ Correct!' : `❌ Correct answer: <strong>${p.match}</strong>`) : ''}
+            </div>
+          </div>`;
+        });
+        html += `<button class="match-check-btn" id="matchbtn-${qid}" ${isAnswered ? 'disabled' : ''}>Check Matches</button>
+          <div class="feedback ${isAnswered ? 'show good' : ''}" id="fb-${qid}" style="${isAnswered ? '' : 'display:none'}">
+            ${isAnswered ? '✅ ' + q.feedback : ''}
+          </div>
+        </div>`;
+        qIndex += q.pairs.length - 1;
+      }
+
+      else if(q.type === 'ser-estar') {
+        html += `<div class="qcard" id="card-${qid}">
+          <div class="qnum">Questions ${qIndex + 1}–${qIndex + q.rows.length}</div>
+          <div class="qtext">Choose SER or ESTAR to complete each sentence.</div>
+          <table class="table-q">
+            <tr><th>Sentence</th><th>SER / ESTAR</th></tr>`;
+        q.rows.forEach((row, ri) => {
+          const rowId = `${qid}_r${ri}`;
+          const isRowAnswered = state[rowId] !== undefined;
+          const wasRight = state[rowId] === true;
+          html += `<tr>
+            <td>${row.sentence}</td>
+            <td>
+              <select class="table-select ${isRowAnswered ? (wasRight ? 'correct' : 'wrong') : ''}"
+                id="sel-${rowId}" onchange="checkSerEstar('${rowId}','${row.answer}','${row.feedback.replace(/'/g,'`')}',${n})"
+                ${isRowAnswered ? 'disabled' : ''}>
+                <option value="">—</option>
+                <option value="es" ${state[rowId] && row.answer==='es' ? 'selected' : ''}>es</option>
+                <option value="está" ${state[rowId] && row.answer==='está' ? 'selected' : ''}>está</option>
+                <option value="son" ${state[rowId] && row.answer==='son' ? 'selected' : ''}>son</option>
+                <option value="están" ${state[rowId] && row.answer==='están' ? 'selected' : ''}>están</option>
+                <option value="soy" ${state[rowId] && row.answer==='soy' ? 'selected' : ''}>soy</option>
+                <option value="eres" ${state[rowId] && row.answer==='eres' ? 'selected' : ''}>eres</option>
+                <option value="somos" ${state[rowId] && row.answer==='somos' ? 'selected' : ''}>somos</option>
+                <option value="estoy" ${state[rowId] && row.answer==='estoy' ? 'selected' : ''}>estoy</option>
+                <option value="estás" ${state[rowId] && row.answer==='estás' ? 'selected' : ''}>estás</option>
+                <option value="estamos" ${state[rowId] && row.answer==='estamos' ? 'selected' : ''}>estamos</option>
+              </select>
+              <div class="feedback ${isRowAnswered ? 'show ' + (wasRight ? 'good' : 'bad') : ''}" id="fb-${rowId}" style="margin-top:6px;">
+                ${isRowAnswered ? (wasRight ? '✅ ' : '❌ Correct: ' + row.answer + '. ') + row.feedback : ''}
+              </div>
+            </td>
+          </tr>`;
+        });
+        html += `</table></div>`;
+        qIndex += q.rows.length;
+      }
+    });
+  });
+
+  main.innerHTML = html;
+  updateProgress(n);
+
+  // Attach MC listeners
+  exam.sections.forEach((section, si) => {
+    section.questions.forEach((q, qi) => {
+      const qid = `e${n}_s${si}_q${qi}`;
+      if(q.type === 'mc' && getState(n)[qid] === undefined) {
+        q.choices.forEach((c, ci) => {
+          const btn = document.getElementById(`choice-${qid}-${ci}`);
+          if(btn) btn.addEventListener('click', () => answerMC(qid, ci, q.answer, q.feedback, q.choices, n));
+        });
+      }
+      if(q.type === 'fill' && getState(n)[qid] === undefined) {
+        const checkBtn = document.getElementById(`fillbtn-${qid}`);
+        if(checkBtn) checkBtn.addEventListener('click', () => checkFill(qid, q.answer, q.alternates, q.feedback, n));
+        const inp = document.getElementById(`fill-${qid}`);
+        if(inp) inp.addEventListener('keydown', (e) => { if(e.key === 'Enter') checkFill(qid, q.answer, q.alternates, q.feedback, n); });
+      }
+      if(q.type === 'match' && getState(n)[qid] === undefined) {
+        const matchBtn = document.getElementById(`matchbtn-${qid}`);
+        if(matchBtn) matchBtn.addEventListener('click', () => checkMatchDropdowns(qid, q.pairs, q.feedback, n));
+      }
+    });
+  });
+}
+
+// Track fill input values
+const examFillValues = {};
+
+
+// ════════════════════════════════════════════
+// ANSWER HANDLERS
+// ════════════════════════════════════════════
+
+function answerMC(qid, chosen, correct, feedback, choices, examN) {
+  const state = getState(examN);
+  if(state[qid] !== undefined) return;
+  state[qid] = chosen;
+
+  const letters = ['A','B','C','D'];
+  choices.forEach((c, ci) => {
+    const btn = document.getElementById(`choice-${qid}-${ci}`);
+    if(!btn) return;
+    btn.disabled = true;
+    if(ci === correct) btn.classList.add('correct');
+    else if(ci === chosen && chosen !== correct) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`fb-${qid}`);
+  const card = document.getElementById(`card-${qid}`);
+  const isCorrect = chosen === correct;
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + feedback;
+  card.className = 'qcard ' + (isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  updateProgress(examN);
+  updateScoreDisplay(examN);
+}
+
+function checkFill(qid, answer, alternates, feedback, examN) {
+  const state = getState(examN);
+  if(state[qid] !== undefined) return;
+
+  const inp = document.getElementById(`fill-${qid}`);
+  const val = inp ? inp.value.trim() : '';
+  examFillValues[qid] = val;
+
+  const allAccepted = [answer, ...(alternates||[])].map(s => s.toLowerCase().trim());
+  const isCorrect = allAccepted.includes(val.toLowerCase().trim());
+
+  state[qid] = isCorrect;
+
+  if(inp) {
+    inp.disabled = true;
+    inp.classList.add(isCorrect ? 'correct' : 'wrong');
+  }
+  const btn = document.getElementById(`fillbtn-${qid}`);
+  if(btn) btn.disabled = true;
+
+  const fb = document.getElementById(`fb-${qid}`);
+  const card = document.getElementById(`card-${qid}`);
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  fb.innerHTML = isCorrect ? '✅ ' + feedback : `❌ Correct answer: <strong>${answer}</strong>. ${feedback}`;
+  card.className = 'qcard ' + (isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  updateProgress(examN);
+  updateScoreDisplay(examN);
+}
+
+function checkMatchDropdowns(qid, pairs, feedback, examN) {
+  const state = getState(examN);
+  if(state[qid] !== undefined) return;
+
+  // Check all dropdowns are filled
+  for(let pi = 0; pi < pairs.length; pi++) {
+    const sel = document.getElementById(`match-sel-${qid}-${pi}`);
+    if(!sel || sel.value === '') {
+      alert('Please select an answer for every term before checking!');
+      return;
+    }
+  }
+
+  // Grade each row
+  let allCorrect = true;
+  pairs.forEach((p, pi) => {
+    const sel = document.getElementById(`match-sel-${qid}-${pi}`);
+    const chosen = sel ? sel.value : '';
+    const isCorrect = chosen === p.match;
+    if(!isCorrect) allCorrect = false;
+    state[`${qid}_r${pi}`] = isCorrect;
+
+    if(sel) {
+      sel.disabled = true;
+      sel.classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+    const rowFb = document.getElementById(`fb-match-${qid}-${pi}`);
+    if(rowFb) {
+      rowFb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+      rowFb.innerHTML = isCorrect ? '✅ Correct!' : `❌ Correct answer: <strong>${p.match}</strong>`;
+    }
+  });
+
+  state[qid] = true;
+
+  const matchBtn = document.getElementById(`matchbtn-${qid}`);
+  if(matchBtn) matchBtn.disabled = true;
+
+  const fb = document.getElementById(`fb-${qid}`);
+  if(fb) {
+    fb.style.display = 'block';
+    fb.className = 'feedback show ' + (allCorrect ? 'good' : 'bad');
+    fb.innerHTML = (allCorrect ? '✅ ' : '📝 Review the ones above. ') + feedback;
+  }
+
+  const card = document.getElementById(`card-${qid}`);
+  if(card) card.className = 'qcard ' + (allCorrect ? 'answered-correct' : 'answered-wrong');
+
+  updateProgress(examN);
+  updateScoreDisplay(examN);
+}
+
+function checkSerEstar(rowId, answer, feedbackRaw, examN) {
+  const state = getState(examN);
+  if(state[rowId] !== undefined) return;
+
+  const sel = document.getElementById(`sel-${rowId}`);
+  if(!sel || sel.value === '') return;
+
+  const val = sel.value;
+  const isCorrect = val === answer;
+  const feedback = feedbackRaw.replace(/`/g, "'");
+  state[rowId] = isCorrect;
+
+  sel.disabled = true;
+  sel.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  const fb = document.getElementById(`fb-${rowId}`);
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  fb.innerHTML = isCorrect ? '✅ ' + feedback : `❌ Correct: <strong>${answer}</strong>. ${feedback}`;
+
+  updateProgress(examN);
+  updateScoreDisplay(examN);
+}
+
+
+// ════════════════════════════════════════════
+// SCORING
+// ════════════════════════════════════════════
+
+function countQuestions(exam) {
+  let total = 0;
+  exam.sections.forEach(s => {
+    s.questions.forEach(q => {
+      if(q.type === 'mc' || q.type === 'fill') total++;
+      else if(q.type === 'match') total += q.pairs.length;
+      else if(q.type === 'ser-estar') total += q.rows.length;
+    });
+  });
+  return total;
+}
+
+function calcScore(examN) {
+  const exam = EXAMS[examN];
+  const state = getState(examN);
+  let correct = 0, total = 0;
+  exam.sections.forEach((s, si) => {
+    s.questions.forEach((q, qi) => {
+      const qid = `e${examN}_s${si}_q${qi}`;
+      if(q.type === 'mc') {
+        total++;
+        if(state[qid] === q.answer) correct++;
+      } else if(q.type === 'fill') {
+        total++;
+        if(state[qid] === true) correct++;
+      } else if(q.type === 'match') {
+        total += q.pairs.length;
+        if(state[qid] === true) correct += q.pairs.length;
+      } else if(q.type === 'ser-estar') {
+        q.rows.forEach((row, ri) => {
+          const rowId = `${qid}_r${ri}`;
+          total++;
+          if(state[rowId] === true) correct++;
+        });
+      }
+    });
+  });
+  return total === 0 ? '—' : `${correct}/${total}`;
+}
+
+function countAnswered(examN) {
+  const exam = EXAMS[examN];
+  const state = getState(examN);
+  let answered = 0, total = 0;
+  exam.sections.forEach((s, si) => {
+    s.questions.forEach((q, qi) => {
+      const qid = `e${examN}_s${si}_q${qi}`;
+      if(q.type === 'mc') { total++; if(state[qid] !== undefined) answered++; }
+      else if(q.type === 'fill') { total++; if(state[qid] !== undefined) answered++; }
+      else if(q.type === 'match') { q.pairs.forEach((p,pi) => { total++; if(state[`${qid}_r${pi}`] !== undefined) answered++; }); }
+      else if(q.type === 'ser-estar') {
+        q.rows.forEach((row, ri) => {
+          const rowId = `${qid}_r${ri}`;
+          total++;
+          if(state[rowId] !== undefined) answered++;
+        });
+      }
+    });
+  });
+  return { answered, total };
+}
+
+function updateProgress(examN) {
+  if(examN !== currentExam) return;
+  const { answered, total } = countAnswered(examN);
+  const pt = document.getElementById('progress-text');
+  if(pt) pt.textContent = `${answered} of ${total} answered`;
+}
+
+function updateScoreDisplay(examN) {
+  const el = document.getElementById(`score-${examN}`);
+  if(el) {
+    const score = calcScore(examN);
+    el.innerHTML = `${score}<span>score</span>`;
+  }
+}
+
+function submitExam() {
+  const { answered, total } = countAnswered(currentExam);
+  if(answered < total) {
+    alert(`You have ${total - answered} questions left to answer!`);
+    return;
+  }
+  const score = calcScore(currentExam);
+  const [c, t] = score.split('/').map(Number);
+  const pct = Math.round(c/t*100);
+  const msg = pct >= 90 ? '🎉 ¡Excelente! You are exam-ready!' :
+               pct >= 75 ? '👍 Good work! Review the ones you missed.' :
+               pct >= 60 ? '📚 Keep studying — you\'re getting there!' :
+                           '💪 Go back through the study guide, then try again!';
+  alert(`Exam ${currentExam} complete!\n\nScore: ${score} (${pct}%)\n\n${msg}`);
+}
+
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+renderExam(1);
+</script>
+</body>
+</html>

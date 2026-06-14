@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanish 1 Final Exam Study Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+:root{
+  --bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;
+  --text:#e6edf3;--muted:#8b949e;
+  --u1:#f78166;--u2:#79c0ff;--u3:#56d364;--u4:#e3b341;--u5:#bc8cff;
+  --correct:#56d364;--wrong:#f85149;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;min-height:100vh}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+#nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;gap:8px;height:54px;overflow-x:auto;scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;margin-right:6px}
+.nav-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:20px;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .18s;font-family:'Space Grotesk',sans-serif;font-weight:500}
+.nav-btn:hover{color:var(--text);border-color:#555}
+.nav-btn.active{color:#0d1117;border-color:transparent}
+.nb1.active{background:var(--u1)}.nb2.active{background:var(--u2)}.nb3.active{background:var(--u3)}.nb4.active{background:var(--u4)}.nb5.active{background:var(--u5)}
+#pb-wrap{background:var(--surface);height:4px}
+#pb{height:4px;background:linear-gradient(90deg,var(--u3),var(--u2));width:0%;transition:width .5s}
+#main{max-width:780px;margin:0 auto;padding:36px 20px 80px}
+#home{text-align:center;padding:56px 0}
+.home-title{font-size:clamp(26px,6vw,44px);font-weight:700;line-height:1.1;margin-bottom:14px}
+.home-sub{color:var(--muted);font-size:16px;margin-bottom:44px}
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;text-align:left}
+.uc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:transform .18s,border-color .18s;position:relative;overflow:hidden}
+.uc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.uc:hover{transform:translateY(-3px)}
+.uc .unum{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.uc h3{font-size:15px;font-weight:600;margin-bottom:5px}
+.uc p{font-size:13px;color:var(--muted);line-height:1.4}
+.uc .cbadge{display:inline-block;margin-top:11px;font-size:12px;padding:2px 8px;border-radius:20px;background:var(--surface2);color:var(--muted)}
+.uc .cbadge.done{background:rgba(86,211,100,.12);color:var(--correct)}
+.u1c .unum{color:var(--u1)}.u1c::before{background:var(--u1)}.u1c:hover{border-color:var(--u1)}
+.u2c .unum{color:var(--u2)}.u2c::before{background:var(--u2)}.u2c:hover{border-color:var(--u2)}
+.u3c .unum{color:var(--u3)}.u3c::before{background:var(--u3)}.u3c:hover{border-color:var(--u3)}
+.u4c .unum{color:var(--u4)}.u4c::before{background:var(--u4)}.u4c:hover{border-color:var(--u4)}
+.u5c .unum{color:var(--u5)}.u5c::before{background:var(--u5)}.u5c:hover{border-color:var(--u5)}
+.sh{margin-bottom:28px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.stitle{font-size:clamp(20px,4vw,30px);font-weight:700;margin-bottom:7px}
+.sdesc{color:var(--muted);font-size:14px}
+.cb{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+.cb h3{font-size:16px;font-weight:600;margin-bottom:11px}
+.cb p{font-size:14px;color:#c0c8d0;line-height:1.7;margin-bottom:9px}
+.cb p:last-child{margin-bottom:0}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+@media(max-width:500px){.vg{grid-template-columns:1fr}}
+.vi{background:var(--surface2);border-radius:8px;padding:11px 13px}
+.vt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:var(--text);margin-bottom:3px}
+.vd{font-size:13px;color:var(--muted);line-height:1.45}
+.hb{border-radius:8px;padding:13px 15px;margin-top:11px;font-size:14px;line-height:1.6;border-left:3px solid}
+.hb.tip{background:rgba(121,192,255,.07);border-color:var(--u2);color:#9dd0ff}
+.hb.warn{background:rgba(227,179,65,.07);border-color:var(--u4);color:#e8cc80}
+.hb.key{background:rgba(86,211,100,.07);border-color:var(--u3);color:#90d895}
+.conj-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.conj-table th{text-align:left;padding:9px 12px;background:var(--surface2);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.conj-table td{padding:8px 12px;border-bottom:1px solid var(--border);color:#c0c8d0;font-size:14px}
+.conj-table tr:last-child td{border-bottom:none}
+.conj-table .sp{color:var(--text);font-weight:600}
+.blist{list-style:none;margin-top:9px}
+.blist li{font-size:14px;color:#c0c8d0;padding:4px 0 4px 18px;position:relative;line-height:1.5}
+.blist li::before{content:'→';position:absolute;left:0;color:var(--muted);font-size:11px;top:6px}
+.ci{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin:22px 0}
+.ci-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.ci-q{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin-bottom:14px;line-height:1.4}
+.choices{display:flex;flex-direction:column;gap:7px}
+.cbtn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 15px;text-align:left;font-size:14px;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;line-height:1.4;width:100%}
+.cbtn:hover:not(:disabled){border-color:#555;background:var(--surface2)}
+.cbtn.correct{background:rgba(86,211,100,.15)!important;border-color:var(--correct)!important;color:var(--correct)!important}
+.cbtn.wrong{background:rgba(248,81,73,.15)!important;border-color:var(--wrong)!important;color:var(--wrong)!important}
+.cbtn.missed{background:rgba(86,211,100,.06)!important;border-color:rgba(86,211,100,.3)!important;color:rgba(86,211,100,.6)!important}
+.fbx{margin-top:10px;padding:11px 13px;border-radius:8px;font-size:13px;line-height:1.6;display:none}
+.fbx.cfb{background:rgba(86,211,100,.1);color:#90d895;display:block}
+.fbx.wfb{background:rgba(248,81,73,.1);color:#f0a0a0;display:block}
+.tdiv{display:flex;align-items:center;gap:11px;margin:28px 0 16px}
+.tdiv span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;color:var(--muted)}
+.tdiv::before,.tdiv::after{content:'';flex:1;height:1px;background:var(--border)}
+.qh{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.qh h3{font-size:18px;font-weight:700}
+.qsc{font-family:'Space Grotesk',sans-serif;font-size:13px;padding:5px 13px;border-radius:20px;background:var(--surface2);font-weight:600}
+.qq{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:14px}
+.qq-num{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq-text{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;margin-bottom:13px;line-height:1.5}
+.nc{display:flex;align-items:center;justify-content:space-between;margin-top:28px;flex-wrap:wrap;gap:10px}
+.btn{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;padding:9px 18px;border-radius:8px;border:none;cursor:pointer;transition:all .18s}
+.btn-p{background:var(--text);color:#0d1117}.btn-p:hover{opacity:.88}
+.btn-g{background:var(--surface);border:1px solid var(--border);color:var(--muted)}.btn-g:hover{color:var(--text);border-color:#555}
+.hidden{display:none!important}
+.pair-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+@media(max-width:480px){.pair-row{grid-template-columns:1fr}}
+.pair-box{background:var(--surface2);border-radius:8px;padding:12px 14px}
+.pair-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pair-content{font-size:13px;color:#c0c8d0;line-height:1.6}
+@media(max-width:480px){#main{padding:20px 14px 80px}.cb{padding:16px}.ci{padding:14px}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-logo">🇪🇸 Español I</div>
+  <button class="nav-btn" onclick="showHome()">Inicio</button>
+  <button class="nav-btn nb1" id="n1" onclick="showUnit(1)">Unidad 1</button>
+  <button class="nav-btn nb2" id="n2" onclick="showUnit(2)">Unidad 2</button>
+  <button class="nav-btn nb3" id="n3" onclick="showUnit(3)">Unidad 3</button>
+  <button class="nav-btn nb4" id="n4" onclick="showUnit(4)">Unidad 4</button>
+  <button class="nav-btn nb5" id="n5" onclick="showUnit(5)">Práctica Extra</button>
+</nav>
+<div id="pb-wrap"><div id="pb"></div></div>
+<main id="main">
+<section id="home">
+  <div class="home-title">¡Tú puedes! 💪<br>Spanish 1 Final Study Guide</div>
+  <div class="home-sub">5 sections · check-in questions after every concept · review quiz at the end of each unit</div>
+  <div class="unit-grid">
+    <div class="uc u1c" onclick="showUnit(1)"><div class="unum">Unidad 1</div><h3>Greetings & Personal Info</h3><p>Greetings, introductions, numbers, dates, weather, adjectives of nationality.</p><span class="cbadge" id="b1">Not started</span></div>
+    <div class="uc u2c" onclick="showUnit(2)"><div class="unum">Unidad 2</div><h3>Family & House</h3><p>Family vocabulary, rooms of a house, articles (el/la/un/una), prepositions of place.</p><span class="cbadge" id="b2">Not started</span></div>
+    <div class="uc u3c" onclick="showUnit(3)"><div class="unum">Unidad 3</div><h3>School & Time</h3><p>Classroom vocab, after-school activities, telling time, -ar verb conjugations, irregular verbs.</p><span class="cbadge" id="b3">Not started</span></div>
+    <div class="uc u4c" onclick="showUnit(4)"><div class="unum">Unidad 4</div><h3>Food & Grammar</h3><p>Food vocabulary, -er/-ir verbs, stem-changers, gustar, ir+a, tener+que.</p><span class="cbadge" id="b4">Not started</span></div>
+    <div class="uc u5c" onclick="showUnit(5)"><div class="unum">Bonus</div><h3>Grammar Mega-Practice</h3><p>Ser vs. Estar, reflexive verbs, subject pronouns — the big grammar topics across all units.</p><span class="cbadge" id="b5">Not started</span></div>
+  </div>
+</section>
+<section id="uscreen" class="hidden"></section>
+</main>
+
+<script>
+// ── All questions stored in JS data (no backtick injection into HTML) ──
+const U = {
+1:{color:'var(--u1)',label:'Unidad 1',title:'Greetings & Personal Info',
+topics:[
+{h:'👋 Greetings & Farewells',
+c:`<p>Knowing how to greet people — and say goodbye — is the foundation of everything in Spanish class.</p>
+<div class="vg">
+  <div class="vi"><div class="vt">Hola / Buenos días</div><div class="vd">Hi / Good morning</div></div>
+  <div class="vi"><div class="vt">Buenas tardes</div><div class="vd">Good afternoon</div></div>
+  <div class="vi"><div class="vt">Buenas noches</div><div class="vd">Good evening / Good night</div></div>
+  <div class="vi"><div class="vt">¿Cómo estás? / ¿Cómo está usted?</div><div class="vd">How are you? (informal tú / formal usted)</div></div>
+  <div class="vi"><div class="vt">Muy bien, gracias</div><div class="vd">Very well, thank you</div></div>
+  <div class="vi"><div class="vt">Adiós / Hasta luego / Nos vemos</div><div class="vd">Goodbye / See you later / See you</div></div>
+  <div class="vi"><div class="vt">Mucho gusto / Encantado(a)</div><div class="vd">Nice to meet you / Delighted</div></div>
+  <div class="vi"><div class="vt">Igualmente</div><div class="vd">Likewise (response to nice to meet you)</div></div>
+</div>
+<div class="hb tip">💡 Use <strong>tú</strong> with friends/people your age. Use <strong>usted</strong> with adults, teachers, or people you don't know well. In Hispanic culture, greetings often include a kiss on the cheek or a hug!</div>`,
+q:'Your teacher walks in. You say: "Buenos días, Señora García. ¿_____ usted?"',
+cs:['cómo estás','cómo está','cómo se llama','mucho gusto'],
+a:1,
+f:'With teachers and adults, always use USTED (formal). ¿Cómo ESTÁ usted? — not estás, which is informal (tú).'},
+
+{h:'🙋 Personal Information Questions',
+c:`<p>These questions show up on every test. Know both the question AND the correct answer format.</p>
+<table class="conj-table">
+<tr><th>Question</th><th>Correct Answer Format</th></tr>
+<tr><td>¿Cómo te llamas?</td><td class="sp">Me llamo [name]. (NOT "Te llamas")</td></tr>
+<tr><td>¿Cómo se llama él/ella?</td><td class="sp">Se llama [name].</td></tr>
+<tr><td>¿Cuántos años tienes?</td><td class="sp">Tengo [number] años.</td></tr>
+<tr><td>¿De dónde eres?</td><td class="sp">Soy de [place].</td></tr>
+<tr><td>¿Dónde vives?</td><td class="sp">Vivo en [place].</td></tr>
+<tr><td>¿Cuándo es tu cumpleaños?</td><td class="sp">Es el [#] de [month].</td></tr>
+<tr><td>¿Cuál es tu apellido?</td><td class="sp">Mi apellido es [last name].</td></tr>
+<tr><td>¿Cuál es tu correo electrónico?</td><td class="sp">Mi correo es [email].</td></tr>
+</table>
+<div class="hb warn">⚠️ Big mistake to avoid: "¿Cómo te llamas?" → answer = <strong>Me llamo</strong> (I call myself). NOT "Te llamas" — that's second person.</div>`,
+q:'Someone asks: "¿De dónde eres?" You answer:',
+cs:['Eres de Estados Unidos','Estás en Estados Unidos','Soy de Estados Unidos','Se llama Estados Unidos'],
+a:2,
+f:'"¿De dónde eres?" asks where YOU are from. Answer with "Soy de..." (I am from). "Eres de" would be saying someone else is from there.'},
+
+{h:'📅 Days, Months, Seasons & Weather',
+c:`<div class="pair-row">
+<div class="pair-box"><div class="pair-label">Días de la semana</div><div class="pair-content">lunes · martes · miércoles · jueves · viernes · sábado · domingo</div></div>
+<div class="pair-box"><div class="pair-label">Meses del año</div><div class="pair-content">enero · febrero · marzo · abril · mayo · junio · julio · agosto · septiembre · octubre · noviembre · diciembre</div></div>
+</div>
+<div class="pair-row" style="margin-top:9px">
+<div class="pair-box"><div class="pair-label">Las estaciones</div><div class="pair-content">la primavera (spring) · el verano (summer) · el otoño (fall) · el invierno (winter)</div></div>
+<div class="pair-box"><div class="pair-label">El tiempo (Weather)</div><div class="pair-content">Hace calor · Hace frío · Hace fresco · Hace viento · Hace buen/mal tiempo · Llueve · Nieva</div></div>
+</div>
+<div class="hb key" style="margin-top:12px">✅ KEY DIFFERENCE:<br>"¿Qué día es hoy?" → <strong>Hoy es lunes.</strong> (a day of the week)<br>"¿Cuál es la fecha de hoy?" → <strong>Hoy es el 8 de junio.</strong> (a number + month)<br>"¿Cuándo es tu cumpleaños?" → <strong>Es el 20 de marzo.</strong></div>`,
+q:'¿Cuál es la fecha de hoy? What is the BEST answer?',
+cs:['Hoy es martes.','Hoy es primavera.','Hoy es el 15 de mayo.','Hace buen tiempo.'],
+a:2,
+f:'"¿Cuál es la FECHA?" asks for the DATE (day number + month). "El 15 de mayo" is a date. "Martes" is a day of the week — that answers "¿Qué DÍA es hoy?" instead.'},
+
+{h:'🌍 Adjectives of Nationality',
+c:`<p>Nationalities in Spanish must AGREE with the gender of the person.</p>
+<table class="conj-table">
+<tr><th>Rule</th><th>Masculine</th><th>Feminine</th></tr>
+<tr><td>Most -o/-a endings</td><td class="sp">boliviano</td><td class="sp">boliviana</td></tr>
+<tr><td>Most -o/-a endings</td><td class="sp">cubano</td><td class="sp">cubana</td></tr>
+<tr><td>Ends in consonant → add -a</td><td class="sp">español</td><td class="sp">española</td></tr>
+<tr><td>-eño/-eña pattern</td><td class="sp">hondureño</td><td class="sp">hondureña</td></tr>
+</table>
+<div class="hb tip">💡 Nationalities are NOT capitalized in Spanish! "Soy <strong>americana</strong>" — not "Americana".</div>`,
+q:'Mis hermanas son ________ (from Cuba, feminine plural):',
+cs:['cubano','cubanos','cubanas','cubana'],
+a:2,
+f:'"Hermanas" is feminine AND plural. Cubano → add -a for feminine = cubana → add -s for plural = cubanas. Both gender AND number must match the noun!'},
+
+{h:'🔢 Verbs SER & TENER (for personal info)',
+c:`<div class="pair-row">
+<div class="pair-box"><div class="pair-label">SER — to be (identity/origin)</div>
+<table class="conj-table" style="margin-top:6px">
+<tr><td>yo</td><td class="sp">soy</td></tr>
+<tr><td>tú</td><td class="sp">eres</td></tr>
+<tr><td>él/ella/Ud.</td><td class="sp">es</td></tr>
+<tr><td>nosotros</td><td class="sp">somos</td></tr>
+<tr><td>ellos/Uds.</td><td class="sp">son</td></tr>
+</table></div>
+<div class="pair-box"><div class="pair-label">TENER — to have (also for age!)</div>
+<table class="conj-table" style="margin-top:6px">
+<tr><td>yo</td><td class="sp">tengo</td></tr>
+<tr><td>tú</td><td class="sp">tienes</td></tr>
+<tr><td>él/ella/Ud.</td><td class="sp">tiene</td></tr>
+<tr><td>nosotros</td><td class="sp">tenemos</td></tr>
+<tr><td>ellos/Uds.</td><td class="sp">tienen</td></tr>
+</table></div>
+</div>
+<div class="hb key" style="margin-top:10px">✅ AGE in Spanish uses TENER, not SER!<br>"Tengo quince años." = I am fifteen years old.<br>NEVER say "Soy quince años" ❌</div>`,
+q:'¿Cuántos años tienes? → Yo ________ dieciséis años.',
+cs:['soy','eres','tengo','tiene'],
+a:2,
+f:'Age in Spanish = TENER. "Tengo dieciséis años." Think of it as: I HAVE sixteen years. Never use SER for age!'}
+],
+quiz:[
+{q:'Someone you just met says "Mucho gusto." You respond:',cs:['Buenos días','Igualmente','Me llamo Ana','Hasta luego'],a:1,f:'"Igualmente" = likewise. It is the correct response to "Mucho gusto." It means "same here."'},
+{q:'¿Cómo se llama tu hermana? →',cs:['Me llamo Elena.','Te llamas Elena.','Se llama Elena.','Es Elena.'],a:2,f:'"¿Cómo se llama?" = What is HER name? Answer: "Se llama Elena." Me llamo = I call myself. Se llama = she/he calls herself/himself.'},
+{q:'¿Qué día es hoy? →',cs:['Hoy es el 5 de mayo.','Hoy es miércoles.','Hace frío hoy.','Hoy es primavera.'],a:1,f:'"¿Qué DÍA?" asks for the day of the week. "Hoy es miércoles." A date (number + month) answers "¿Cuál es la FECHA?"'},
+{q:'My friend Ramón is from Venezuela. I say: "Ramón es ______."',cs:['venezolana','venezolano','venezolanos','venezuela'],a:1,f:'Ramón is masculine, so use the masculine form: venezolano. A female would be venezolana. Nationalities agree with the gender of the person.'},
+{q:'To use "usted" (Ud.) with a stranger or teacher shows:',cs:['That you are from Spain','Informality and friendship','Respect and formality','That you do not know their name'],a:2,f:'Usted = formal you. Used with older people, teachers, strangers, or in professional situations. Tú = informal, for friends and peers.'}
+]},
+
+2:{color:'var(--u2)',label:'Unidad 2',title:'Family & House',
+topics:[
+{h:'👨‍👩‍👧 Family Vocabulary',
+c:`<div class="vg">
+  <div class="vi"><div class="vt">el padre / el papá</div><div class="vd">father / dad</div></div>
+  <div class="vi"><div class="vt">la madre / la mamá</div><div class="vd">mother / mom</div></div>
+  <div class="vi"><div class="vt">el hermano / la hermana</div><div class="vd">brother / sister</div></div>
+  <div class="vi"><div class="vt">el abuelo / la abuela</div><div class="vd">grandfather / grandmother</div></div>
+  <div class="vi"><div class="vt">el tío / la tía</div><div class="vd">uncle / aunt</div></div>
+  <div class="vi"><div class="vt">el primo / la prima</div><div class="vd">cousin (m/f)</div></div>
+  <div class="vi"><div class="vt">el hijo / la hija</div><div class="vd">son / daughter</div></div>
+  <div class="vi"><div class="vt">el nieto / la nieta</div><div class="vd">grandson / granddaughter</div></div>
+  <div class="vi"><div class="vt">los gemelos / las gemelas</div><div class="vd">twins (m/f)</div></div>
+  <div class="vi"><div class="vt">la madrastra / el padrastro</div><div class="vd">stepmother / stepfather</div></div>
+  <div class="vi"><div class="vt">el hermano mayor/menor</div><div class="vd">older/younger brother</div></div>
+  <div class="vi"><div class="vt">hijo único / hija única</div><div class="vd">only child (m/f)</div></div>
+</div>`,
+q:'El hermano de mi padre es mi ______.',
+cs:['nieto','abuelo','tío','primo'],
+a:2,
+f:'The BROTHER of your FATHER = your uncle = tu TIO! The son of your uncle would be your primo (cousin).'},
+
+{h:'🏠 Rooms of the House',
+c:`<div class="vg">
+  <div class="vi"><div class="vt">la sala</div><div class="vd">living room</div></div>
+  <div class="vi"><div class="vt">la cocina</div><div class="vd">kitchen</div></div>
+  <div class="vi"><div class="vt">el comedor</div><div class="vd">dining room</div></div>
+  <div class="vi"><div class="vt">el dormitorio / la habitación</div><div class="vd">bedroom</div></div>
+  <div class="vi"><div class="vt">el baño</div><div class="vd">bathroom</div></div>
+  <div class="vi"><div class="vt">el sótano</div><div class="vd">basement</div></div>
+  <div class="vi"><div class="vt">el garaje</div><div class="vd">garage</div></div>
+  <div class="vi"><div class="vt">el jardín</div><div class="vd">garden / yard</div></div>
+</div>
+<div class="hb tip" style="margin-top:10px">💡 Prepositions of location: <strong>al lado de</strong> (next to) · <strong>detrás de</strong> (behind) · <strong>enfrente de</strong> (in front of) · <strong>encima de</strong> (on top of) · <strong>debajo de</strong> (under)</div>`,
+q:'El carro está _______ del garaje. (The car is in front of the garage.)',
+cs:['al lado','detrás','enfrente','encima'],
+a:2,
+f:'"Enfrente de" = in front of. "Detrás de" = behind. "Al lado de" = next to. So: "El carro está enfrente del garaje."'},
+
+{h:'📰 Articles: el / la / los / las / un / una',
+c:`<p>Every Spanish noun has a gender (masculine or feminine). Articles must match!</p>
+<table class="conj-table">
+<tr><th></th><th>Definite (the)</th><th>Indefinite (a / some)</th></tr>
+<tr><td><strong>Masculine singular</strong></td><td class="sp">el libro</td><td class="sp">un libro</td></tr>
+<tr><td><strong>Feminine singular</strong></td><td class="sp">la mesa</td><td class="sp">una mesa</td></tr>
+<tr><td><strong>Masculine plural</strong></td><td class="sp">los libros</td><td class="sp">unos libros</td></tr>
+<tr><td><strong>Feminine plural</strong></td><td class="sp">las mesas</td><td class="sp">unas mesas</td></tr>
+</table>
+<div class="hb key" style="margin-top:10px">✅ Tips for guessing gender:<br>Words ending in <strong>-o</strong> are usually masculine (el libro)<br>Words ending in <strong>-a</strong> are usually feminine (la casa)<br>Memorize exceptions: el día, la mano</div>`,
+q:'Choose the correct article: "_____ sillas" (the chairs)',
+cs:['el','la','los','las'],
+a:3,
+f:'"Silla" ends in -a = feminine. "Sillas" is plural. Feminine plural = LAS. So: "las sillas."'},
+
+{h:'🔤 Subject Pronouns + ESTAR',
+c:`<div class="pair-row">
+<div class="pair-box"><div class="pair-label">Subject Pronouns</div>
+<table class="conj-table" style="margin-top:6px">
+<tr><td>I</td><td class="sp">yo</td></tr>
+<tr><td>you (informal)</td><td class="sp">tú</td></tr>
+<tr><td>he / she / you (formal)</td><td class="sp">él / ella / Ud.</td></tr>
+<tr><td>we</td><td class="sp">nosotros/as</td></tr>
+<tr><td>they / you all</td><td class="sp">ellos / ellas / Uds.</td></tr>
+</table></div>
+<div class="pair-box"><div class="pair-label">ESTAR — to be (location, feelings)</div>
+<table class="conj-table" style="margin-top:6px">
+<tr><td>yo</td><td class="sp">estoy</td></tr>
+<tr><td>tú</td><td class="sp">estás</td></tr>
+<tr><td>él/ella/Ud.</td><td class="sp">está</td></tr>
+<tr><td>nosotros</td><td class="sp">estamos</td></tr>
+<tr><td>ellos/Uds.</td><td class="sp">están</td></tr>
+</table></div>
+</div>
+<div class="hb tip" style="margin-top:10px">💡 ESTAR is used for:<br>Location: Estoy en la escuela.<br>Feelings/conditions: Estoy bien. Miguel está enfermo.</div>`,
+q:'¿Cómo ________ ustedes? (How are you all?)',
+cs:['soy','son','estás','están'],
+a:3,
+f:'"Ustedes" (you all) uses ESTAN with ESTAR. Feelings and emotions use ESTAR, not SER. "¿Cómo están ustedes?"'}
+],
+quiz:[
+{q:'El hijo de mi tío es mi ______.',cs:['nieto','abuelo','hermano','primo'],a:3,f:'The SON of your UNCLE = your COUSIN = tu primo. Primo (m) / prima (f).'},
+{q:'La cama está _______ de la mesa. (The bed is next to the table.)',cs:['detrás','enfrente','al lado','encima'],a:2,f:'"Al lado de" = next to. "La cama está al lado de la mesa."'},
+{q:'Which is correct? "I see a door."',cs:['Veo el puerta','Veo una puerta','Veo un puerta','Veo la puertas'],a:1,f:'"Puerta" ends in -a = feminine. "A door" = indefinite = una. So: "Veo una puerta."'},
+{q:'Nosotros ________ en el gimnasio. (We are in the gym.)',cs:['somos','estamos','tenemos','vamos'],a:1,f:'Location = ESTAR. Nosotros + estar = ESTAMOS. "Nosotros estamos en el gimnasio."'},
+{q:'Which means "stepmother"?',cs:['la madrina','la madrastra','la hermanastra','la abuela'],a:1,f:'"Madrastra" = stepmother. "Madrina" = godmother. "Hermanastra" = stepsister. Step-family uses the -astro/-astra suffix.'}
+]},
+
+3:{color:'var(--u3)',label:'Unidad 3',title:'School, Time & Verbs',
+topics:[
+{h:'⏰ Telling Time in Spanish',
+c:`<p>Use <strong>es la</strong> for 1:00. Use <strong>son las</strong> for all other hours.</p>
+<table class="conj-table">
+<tr><th>Time</th><th>Spanish</th></tr>
+<tr><td>1:00</td><td class="sp">Es la una.</td></tr>
+<tr><td>3:00</td><td class="sp">Son las tres.</td></tr>
+<tr><td>5:30</td><td class="sp">Son las cinco y media.</td></tr>
+<tr><td>7:15</td><td class="sp">Son las siete y cuarto.</td></tr>
+<tr><td>8:45</td><td class="sp">Son las nueve menos cuarto.</td></tr>
+<tr><td>10:10</td><td class="sp">Son las diez y diez.</td></tr>
+</table>
+<div class="hb key" style="margin-top:10px">✅ y = and/past · menos = minus/to<br>media = half (30 min) · cuarto = quarter (15 min)<br>"Son las ocho menos cuarto" = 8:00 minus 15 = 7:45</div>`,
+q:'How do you say 7:45 in Spanish?',
+cs:['Son las siete y cuarenta y cinco.','Son las ocho menos cuarto.','Es la siete menos cuarto.','Son las siete y media.'],
+a:1,
+f:'7:45 = 15 minutes BEFORE 8:00 = "Son las ocho menos cuarto." Think: 8:00 minus a quarter hour. "Menos" = minus/to.'},
+
+{h:'📚 Regular -AR Verb Conjugation',
+c:`<p>-AR verbs are most common! Remove -ar, then add these endings:</p>
+<table class="conj-table">
+<tr><th>Subject</th><th>Ending</th><th>Example: HABLAR</th></tr>
+<tr><td>yo</td><td class="sp">-o</td><td class="sp">hablo</td></tr>
+<tr><td>tú</td><td class="sp">-as</td><td class="sp">hablas</td></tr>
+<tr><td>él/ella/Ud.</td><td class="sp">-a</td><td class="sp">habla</td></tr>
+<tr><td>nosotros</td><td class="sp">-amos</td><td class="sp">hablamos</td></tr>
+<tr><td>ellos/Uds.</td><td class="sp">-an</td><td class="sp">hablan</td></tr>
+</table>
+<div class="hb tip" style="margin-top:10px">💡 Other -ar verbs to know: <strong>llevar</strong> (to wear/carry), <strong>navegar</strong> (to browse), <strong>sacar</strong> (to get/take out), <strong>mirar</strong> (to watch), <strong>caminar</strong> (to walk), <strong>escuchar</strong> (to listen)</div>`,
+q:'Los amigos ________ películas el fin de semana. (mirar)',
+cs:['mira','miro','miran','miramos'],
+a:2,
+f:'"Los amigos" = they = ellos. For ellos with -ar verbs: stem + -an. "Los amigos miran películas."'},
+
+{h:'⚡ Irregular Verbs: IR, DAR, ESTAR, SER, TENER',
+c:`<p>These verbs do not follow the regular pattern — memorize them!</p>
+<div class="pair-row">
+<div class="pair-box"><div class="pair-label">IR — to go</div>
+<table class="conj-table" style="margin-top:6px">
+<tr><td>yo</td><td class="sp">voy</td></tr>
+<tr><td>tú</td><td class="sp">vas</td></tr>
+<tr><td>él/ella</td><td class="sp">va</td></tr>
+<tr><td>nosotros</td><td class="sp">vamos</td></tr>
+<tr><td>ellos/Uds.</td><td class="sp">van</td></tr>
+</table></div>
+<div class="pair-box"><div class="pair-label">DAR — to give</div>
+<table class="conj-table" style="margin-top:6px">
+<tr><td>yo</td><td class="sp">doy</td></tr>
+<tr><td>tú</td><td class="sp">das</td></tr>
+<tr><td>él/ella</td><td class="sp">da</td></tr>
+<tr><td>nosotros</td><td class="sp">damos</td></tr>
+<tr><td>ellos/Uds.</td><td class="sp">dan</td></tr>
+</table></div>
+</div>
+<div class="hb key" style="margin-top:10px">✅ Both IR and DAR have yo forms ending in -OY: voy, doy. Memory trick: "I GO" = voy. "I GIVE" = doy.</div>`,
+q:'Mis amigos y yo ________ a la escuela todos los días. (IR)',
+cs:['va','voy','van','vamos'],
+a:3,
+f:'"Mis amigos y yo" = we = nosotros. IR nosotros form = VAMOS. "Nosotros vamos" is the same as "Mis amigos y yo vamos."'},
+
+{h:'🪞 Reflexive Verbs (daily routine)',
+c:`<p>Reflexive verbs describe actions you do TO YOURSELF. They use reflexive pronouns before the verb.</p>
+<table class="conj-table">
+<tr><th>Subject</th><th>Reflexive Pronoun</th><th>Example: LEVANTARSE</th></tr>
+<tr><td>yo</td><td class="sp">me</td><td class="sp">me levanto</td></tr>
+<tr><td>tú</td><td class="sp">te</td><td class="sp">te levantas</td></tr>
+<tr><td>él/ella</td><td class="sp">se</td><td class="sp">se levanta</td></tr>
+<tr><td>nosotros</td><td class="sp">nos</td><td class="sp">nos levantamos</td></tr>
+<tr><td>ellos/Uds.</td><td class="sp">se</td><td class="sp">se levantan</td></tr>
+</table>
+<div class="vg" style="margin-top:10px">
+<div class="vi"><div class="vt">despertarse</div><div class="vd">to wake up</div></div>
+<div class="vi"><div class="vt">levantarse</div><div class="vd">to get up</div></div>
+<div class="vi"><div class="vt">ducharse / bañarse</div><div class="vd">to shower / to bathe</div></div>
+<div class="vi"><div class="vt">cepillarse los dientes</div><div class="vd">to brush teeth</div></div>
+<div class="vi"><div class="vt">peinarse</div><div class="vd">to comb hair</div></div>
+<div class="vi"><div class="vt">ponerse la ropa</div><div class="vd">to put on clothes</div></div>
+<div class="vi"><div class="vt">lavarse la cara</div><div class="vd">to wash one's face</div></div>
+<div class="vi"><div class="vt">acostarse</div><div class="vd">to go to bed</div></div>
+</div>`,
+q:'Nosotros ________ los dientes todas las mañanas. (cepillarse)',
+cs:['se cepillamos','nos peinamos','nos cepillamos','cepillarnos'],
+a:2,
+f:'Nosotros + reflexive = NOS. Cepillar nosotros = cepillamos. Together: nos cepillamos. "Se cepillamos" is wrong — se is for él/ella/ellos, never nosotros.'}
+],
+quiz:[
+{q:'The class is at 1:10 PM. How do you say that?',cs:['Es a la una y diez.','Son las trece y diez.','Es a las doce y diez.','Son las una y diez.'],a:0,f:'1:10 uses ES (not son) because it is 1-something. "Es a la una y diez." Note: only 1:00 uses ES LA — all others use SON LAS.'},
+{q:'Tú ________ la red en tu dormitorio. (navegar)',cs:['navego','navegas','navega','navegamos'],a:1,f:'Tú + -ar verb: remove -ar, add -AS. naveg + as = navegas. "Tú navegas la red." The tú form always ends in -AS.'},
+{q:'Sí, yo ________ a casa después de la escuela. (IR)',cs:['va','vas','voy','vamos'],a:2,f:'Yo + IR = VOY. Irregular! "Yo voy a casa." The yo form of IR is "voy."'},
+{q:'Carmen y Marta ________ el pelo cada día. (peinarse)',cs:['lavarse','se bañan','se duermen','se peinan'],a:3,f:'Carmen y Marta = ellas = they. Reflexive pronoun = SE. Peinarse ellas form = peinan. Together: se peinan.'},
+{q:'Mi profesora ________ muchos exámenes. (DAR)',cs:['doy','das','da','damos'],a:2,f:'"Mi profesora" = ella. DAR ella form = DA. "Mi profesora da muchos exámenes." (My teacher gives many exams.)'}
+]},
+
+4:{color:'var(--u4)',label:'Unidad 4',title:'Food, Verbs & Grammar',
+topics:[
+{h:'🍽️ Food Vocabulary (La comida)',
+c:`<div class="vg">
+<div class="vi"><div class="vt">el desayuno</div><div class="vd">breakfast: huevos, tocino, cereal, pan tostado, jugo, leche, mantequilla, café</div></div>
+<div class="vi"><div class="vt">el almuerzo</div><div class="vd">lunch: sándwich, hamburguesa, papas fritas, sopa, ensalada, refresco</div></div>
+<div class="vi"><div class="vt">la cena</div><div class="vd">dinner: bistec, pescado, pollo, arroz, frijoles, verduras, pizza</div></div>
+<div class="vi"><div class="vt">el postre</div><div class="vd">dessert: pastel (pie), torta (cake), helado (ice cream), flan (custard)</div></div>
+<div class="vi"><div class="vt">las bebidas</div><div class="vd">drinks: el agua, el refresco/la gaseosa, la leche, el jugo, el té, el café</div></div>
+<div class="vi"><div class="vt">tengo hambre / tengo sed</div><div class="vd">I'm hungry / I'm thirsty</div></div>
+</div>`,
+q:'Para el postre, como ______.',
+cs:['los huevos','el tocino','el helado','la sopa'],
+a:2,
+f:'"El helado" (ice cream) is a dessert. Huevos and tocino are breakfast foods. Sopa is lunch or dinner. Postre = dessert.'},
+
+{h:'📝 Regular -ER and -IR Verbs',
+c:`<p>Remove -er or -ir, then add these endings:</p>
+<table class="conj-table">
+<tr><th>Subject</th><th>-ER (COMER)</th><th>-IR (VIVIR)</th></tr>
+<tr><td>yo</td><td class="sp">como</td><td class="sp">vivo</td></tr>
+<tr><td>tú</td><td class="sp">comes</td><td class="sp">vives</td></tr>
+<tr><td>él/ella/Ud.</td><td class="sp">come</td><td class="sp">vive</td></tr>
+<tr><td>nosotros</td><td class="sp">comemos</td><td class="sp">vivimos</td></tr>
+<tr><td>ellos/Uds.</td><td class="sp">comen</td><td class="sp">viven</td></tr>
+</table>
+<div class="hb tip" style="margin-top:10px">💡 Key verbs: <strong>comer</strong> (to eat), <strong>beber</strong> (to drink), <strong>leer</strong> (to read), <strong>recibir</strong> (to receive), <strong>vivir</strong> (to live), <strong>escribir</strong> (to write)</div>`,
+q:'Ellos ________ en Nueva Jersey. (VIVIR)',
+cs:['vive','vivimos','vivo','viven'],
+a:3,
+f:'"Ellos" = they. For -IR verbs, ellos form = stem + -en. viv + en = viven. "Ellos viven en Nueva Jersey."'},
+
+{h:'🔄 Stem-Changing Verbs',
+c:`<p>Some verbs change their stem vowel in all forms EXCEPT nosotros:</p>
+<table class="conj-table">
+<tr><th>Pattern</th><th>Verb</th><th>yo form</th><th>nosotros (NO change)</th></tr>
+<tr><td>e to ie</td><td class="sp">querer</td><td class="sp">quiero</td><td class="sp">queremos</td></tr>
+<tr><td>e to ie</td><td class="sp">preferir</td><td class="sp">prefiero</td><td class="sp">preferimos</td></tr>
+<tr><td>e to ie</td><td class="sp">perder</td><td class="sp">pierdo</td><td class="sp">perdemos</td></tr>
+<tr><td>e to i</td><td class="sp">seguir</td><td class="sp">sigo</td><td class="sp">seguimos</td></tr>
+<tr><td>u to ue</td><td class="sp">jugar</td><td class="sp">juego</td><td class="sp">jugamos</td></tr>
+</table>
+<div class="hb warn">⚠️ NOSOTROS never gets the stem change! "Nosotros jugamos" NOT juegamos. The stem stays original for nosotros only.</div>`,
+q:'¿Usted ________ viajar por avión o tren? (PREFERIR: e to ie)',
+cs:['preferimos','prefiero','prefieren','prefiere'],
+a:3,
+f:'"Usted" uses the él/ella form. E to IE stem change: prefer becomes prefier. Add -e for usted: prefiere. "¿Usted prefiere viajar...?"'},
+
+{h:'❤️ GUSTAR — to like',
+c:`<p>Gustar works BACKWARDS from English — the thing you like is actually the subject!</p>
+<table class="conj-table">
+<tr><th>Pronoun</th><th>One thing (gusta)</th><th>Multiple things (gustan)</th></tr>
+<tr><td>me (I like)</td><td class="sp">Me gusta el chocolate.</td><td class="sp">Me gustan los libros.</td></tr>
+<tr><td>te (you like)</td><td class="sp">Te gusta la pizza.</td><td class="sp">Te gustan las papas.</td></tr>
+<tr><td>le (he/she likes)</td><td class="sp">Le gusta el café.</td><td class="sp">Le gustan los tacos.</td></tr>
+<tr><td>nos (we like)</td><td class="sp">Nos gusta bailar.</td><td class="sp">Nos gustan las frutas.</td></tr>
+<tr><td>les (they like)</td><td class="sp">Les gusta la comida.</td><td class="sp">Les gustan los libros.</td></tr>
+</table>
+<div class="hb key" style="margin-top:10px">✅ ONE thing or a verb = gusta. MORE THAN ONE thing = gustan.<br>To clarify WHO: add "A mí / a ti / a él / a ella / a nosotros / a ellos" before.</div>`,
+q:'Me ________ la pizza y me ________ comer comida italiana.',
+cs:['gustan / gusta','gusta / gustan','gusta / gusta','gustan / gustan'],
+a:2,
+f:'"La pizza" = one thing = gusta. "Comer" = one verb = also gusta. Both use gusta. "Me gusta la pizza y me gusta comer comida italiana."'},
+
+{h:'🚀 IR + A and TENER + QUE',
+c:`<div class="pair-row">
+<div class="pair-box"><div class="pair-label">IR + A + Infinitive = going to do something</div>
+<div class="pair-content" style="margin-top:6px">Voy a comer. = I am going to eat.<br>Vas a estudiar. = You are going to study.<br>Va a beber. = She is going to drink.<br>Vamos a salir. = We are going to leave.</div>
+</div>
+<div class="pair-box"><div class="pair-label">TENER + QUE + Infinitive = have to do something</div>
+<div class="pair-content" style="margin-top:6px">Tengo que estudiar. = I have to study.<br>Tiene que comer. = She has to eat.<br>Tenemos que salir. = We have to leave.<br>Tienes que practicar. = You have to practice.</div>
+</div>
+</div>`,
+q:'I am going to drink a soda. → ________ un refresco.',
+cs:['Tengo que beber','Voy a beber','Va a beber','Tengo beber'],
+a:1,
+f:'"Going to" = IR + A + infinitive. I = yo = voy. To drink = beber. So: "Voy a beber un refresco." Tengo que = I HAVE TO (obligation), not going to.'}
+],
+quiz:[
+{q:'Para el almuerzo, como ________.',cs:['los huevos','el tocino','la hamburguesa','el helado'],a:2,f:'La hamburguesa (hamburger) is a lunch food. Huevos and tocino = breakfast. Helado = dessert.'},
+{q:'Yo ________ mucha comida. (COMER)',cs:['come','comes','comer','como'],a:3,f:'YO + -er verb: remove -er, add -O. com + o = como. "Yo como mucha comida."'},
+{q:'Yo ________ escribir la tarea. (QUERER, e to ie)',cs:['queremos','quero','quiero','quiere'],a:2,f:'Querer: e to ie stem change. Yo form: quier + o = quiero. "Yo quiero escribir la tarea."'},
+{q:'¿Te ________ las papas fritas?',cs:['gusta','gustan','gustas','gusto'],a:1,f:'"Papas fritas" is PLURAL = use GUSTAN. "¿Te gustan las papas fritas?" If it were one item, you would use gusta.'},
+{q:'I have to eat vegetables. → ________ comer las verduras.',cs:['Voy a','Tengo que','Quiero que','Voy que'],a:1,f:'"Have to" = TENER + QUE + infinitive. "Tengo que comer las verduras." Voy a = going to (future plan, not obligation).'}
+]},
+
+5:{color:'var(--u5)',label:'Bonus',title:'Grammar Mega-Practice: SER vs. ESTAR',
+topics:[
+{h:'⚡ SER vs. ESTAR — The Big One',
+c:`<p>Both mean "to be" but are used in completely different situations!</p>
+<div class="pair-row">
+<div class="pair-box"><div class="pair-label">SER — permanent / identity</div>
+<div class="pair-content" style="margin-top:4px"><strong>D.O.C.T.O.R.</strong><br>
+Description (tall, funny)<br>Occupation (teacher, student)<br>Characteristics (personality)<br>Time (what time is it?)<br>Origin (I'm from Mexico)<br>Relationship (he's my friend)</div>
+</div>
+<div class="pair-box"><div class="pair-label">ESTAR — temporary / state</div>
+<div class="pair-content" style="margin-top:4px"><strong>P.L.A.C.E.</strong><br>
+Position / Location<br>Action (present participle)<br>Condition (sick, tired)<br>Emotion (happy, sad, bored)<br><br>Feelings that can CHANGE!</div>
+</div>
+</div>
+<table class="conj-table" style="margin-top:12px">
+<tr><th>Sentence</th><th>Verb</th><th>Why</th></tr>
+<tr><td>La película es aburrida.</td><td class="sp">SER (es)</td><td>Description of the movie</td></tr>
+<tr><td>Los chicos están aburridos.</td><td class="sp">ESTAR (están)</td><td>Their feeling right now</td></tr>
+<tr><td>Mi amigo es de Perú.</td><td class="sp">SER (es)</td><td>Origin</td></tr>
+<tr><td>Mi amigo está en California.</td><td class="sp">ESTAR (está)</td><td>Location right now</td></tr>
+<tr><td>Yo soy jugador de fútbol.</td><td class="sp">SER (soy)</td><td>Occupation / identity</td></tr>
+<tr><td>Mi hermano está enfermo.</td><td class="sp">ESTAR (está)</td><td>Temporary condition</td></tr>
+</table>`,
+q:'Mis padres ________ muy contentos hoy. (My parents are very happy today.)',
+cs:['son','somos','están','estamos'],
+a:2,
+f:'"Contentos" = happy. This is an EMOTION and it is temporary. Emotions use ESTAR. "Mis padres están contentos hoy." The word "hoy" (today) also hints it is temporary!'},
+
+{h:'🔍 SER vs. ESTAR — Tricky Cases',
+c:`<div class="hb warn">⚠️ "Aburrido" means DIFFERENT things with SER vs. ESTAR:<br>La clase ES aburrida. = The class IS boring. (its nature)<br>Los estudiantes ESTÁN aburridos. = The students ARE bored. (their emotion right now)</div>
+<div class="hb tip" style="margin-top:10px">💡 More tricky pairs:<br>"Eres malo" (SER) = You are a bad person (personality trait)<br>"Estás malo" (ESTAR) = You are sick/unwell (condition)<br>"Es listo" (SER) = He is clever/smart<br>"Está listo" (ESTAR) = He is ready</div>`,
+q:'A veces tú no ________ muy simpática. (Sometimes you are not very nice.)',
+cs:['estás','vas','eres','soy'],
+a:2,
+f:'"Simpática" = nice/friendly. This is a personality TRAIT = permanent characteristic = SER. "A veces tú no eres muy simpática." Personality goes with SER, not ESTAR.'},
+
+{h:'🔄 Reflexive Verb Review',
+c:`<p>Quick reminder of the reflexive pronoun + verb formula:</p>
+<ul class="blist">
+<li><strong>YO</strong>: me + verb — "Yo me levanto temprano."</li>
+<li><strong>TU</strong>: te + verb — "¿A qué hora te despiertas?"</li>
+<li><strong>EL/ELLA</strong>: se + verb — "Ella se cepilla los dientes."</li>
+<li><strong>NOSOTROS</strong>: nos + verb — "Nos peinamos antes de salir."</li>
+<li><strong>ELLOS</strong>: se + verb — "Ellos se ponen la ropa."</li>
+</ul>
+<div class="hb key" style="margin-top:10px">✅ Common error: "Se cepillamos" is WRONG. The correct form is "Nos cepillamos." NOSOTROS always uses NOS — never SE!</div>`,
+q:'Marco ________ lava la cara. (Marco washes his face.)',
+cs:['nos','me','se','te'],
+a:2,
+f:'Marco = él. Reflexive pronoun for él/ella = SE. "Marco se lava la cara." Me = yo, te = tú, nos = nosotros, se = él/ella/ellos.'}
+],
+quiz:[
+{q:'La película ________ aburrida. (It is a boring movie — that is its nature.)',cs:['está','estoy','es','son'],a:2,f:'A boring movie is a description of what the movie IS at its core. Description = SER. "La película es aburrida."'},
+{q:'Mi amigo ________ en California ahora. (My friend is in California now.)',cs:['es','son','somos','está'],a:3,f:'LOCATION = ESTAR. Where someone is physically right now = ESTAR. "Mi amigo está en California ahora."'},
+{q:'Yo ________ un jugador de fútbol. (I am a soccer player.)',cs:['estoy','soy','tengo','voy'],a:1,f:'OCCUPATION / IDENTITY = SER. Being a soccer player is your role and identity. "Yo soy un jugador de fútbol."'},
+{q:'Enrique ________ los dientes. (cepillarse)',cs:['me cepilla','nos cepilla','te cepilla','se cepilla'],a:3,f:'Enrique = él. Reflexive pronoun = SE. Cepillar él form = cepilla. Together: "Enrique se cepilla los dientes."'},
+{q:'Mi hermano ________ enfermo. (My brother is sick.)',cs:['es','son','está','estamos'],a:2,f:'Being sick is a temporary CONDITION that can change. Conditions = ESTAR. "Mi hermano está enfermo." NOT "es enfermo."'}
+]}
+};
+
+// ── STATE ──
+let done = JSON.parse(localStorage.getItem('sp_done')||'{}');
+let scores = JSON.parse(localStorage.getItem('sp_scores')||'{}');
+let cia = {};
+let qst = {};
+
+function save(){
+  localStorage.setItem('sp_done', JSON.stringify(done));
+  localStorage.setItem('sp_scores', JSON.stringify(scores));
+}
+
+// ── NAV ──
+function showHome(){
+  document.getElementById('home').classList.remove('hidden');
+  document.getElementById('uscreen').classList.add('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  updateBadges(); updatePB();
+}
+
+function showUnit(n){
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('uscreen').classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const nb = document.getElementById('n'+n);
+  if(nb) nb.classList.add('active');
+  cia = {};
+  renderUnit(n);
+  window.scrollTo(0,0);
+}
+
+// ── RENDER ──
+function renderUnit(n){
+  const u = U[n];
+  let h = '';
+
+  h += `<div class="sh">
+    <div class="eyebrow" style="color:${u.color}">${u.label}</div>
+    <h2 class="stitle">${u.title}</h2>
+    <p class="sdesc">Study each section, answer the check-in question, then take the unit quiz at the bottom!</p>
+  </div>`;
+
+  u.topics.forEach((t, i) => {
+    h += `<div class="tdiv"><span>${t.h}</span></div>`;
+    h += `<div class="cb">${t.c}</div>`;
+    const qid = 'ci' + n + '_' + i;
+    h += `<div class="ci" id="${qid}">
+      <div class="ci-lbl">✏️ Check-In Question</div>
+      <div class="ci-q">${t.q}</div>
+      <div class="choices" id="${qid}_choices"></div>
+      <div class="fbx" id="${qid}_fb"></div>
+    </div>`;
+  });
+
+  const qzid = 'qz' + n;
+  h += `<div class="tdiv" style="margin-top:36px;"><span>🏆 ${u.label} Review Quiz</span></div>`;
+  h += `<div class="qh"><h3>${u.label} Quiz</h3><div class="qsc" id="${qzid}_sc">${scores[n]!==undefined ? scores[n]+'/'+u.quiz.length+' last time' : 'Not taken yet'}</div></div>`;
+
+  u.quiz.forEach((q, qi) => {
+    const qqid = qzid + '_q' + qi;
+    h += `<div class="qq" id="${qqid}">
+      <div class="qq-num">Pregunta ${qi+1} de ${u.quiz.length}</div>
+      <div class="qq-text">${q.q}</div>
+      <div class="choices" id="${qqid}_choices"></div>
+      <div class="fbx" id="${qqid}_fb"></div>
+    </div>`;
+  });
+
+  h += `<div id="${qzid}_res" style="display:none;" class="cb"></div>`;
+
+  const prev = n > 1 ? n-1 : null;
+  const next = n < 5 ? n+1 : null;
+  h += `<div class="nc">
+    ${prev ? `<button class="btn btn-g" onclick="showUnit(${prev})">← Unidad ${prev}</button>` : '<div></div>'}
+    <button class="btn btn-g" onclick="showHome()">🏠 Inicio</button>
+    ${next ? `<button class="btn btn-p" onclick="showUnit(${next})">Unidad ${next} →</button>` : `<button class="btn btn-p" onclick="showHome()">🎉 ¡Terminaste!</button>`}
+  </div>`;
+
+  document.getElementById('uscreen').innerHTML = h;
+
+  // Now attach buttons via JS (no inline onclick with string data)
+  u.topics.forEach((t, i) => {
+    const qid = 'ci' + n + '_' + i;
+    const container = document.getElementById(qid + '_choices');
+    t.cs.forEach((choice, ci) => {
+      const btn = document.createElement('button');
+      btn.className = 'cbtn';
+      btn.textContent = choice;
+      btn.addEventListener('click', () => doCI(qid, ci, t.a, t.f));
+      container.appendChild(btn);
+    });
+  });
+
+  u.quiz.forEach((q, qi) => {
+    const qqid = qzid + '_q' + qi;
+    const container = document.getElementById(qqid + '_choices');
+    q.cs.forEach((choice, ci) => {
+      const btn = document.createElement('button');
+      btn.className = 'cbtn';
+      btn.textContent = choice;
+      btn.addEventListener('click', () => doQZ(qzid, qi, ci, q.a, q.f, n));
+      container.appendChild(btn);
+    });
+  });
+
+  updatePB();
+}
+
+// ── CHECK-IN LOGIC ──
+function doCI(qid, chosen, correct, feedback){
+  if(cia[qid]) return;
+  cia[qid] = true;
+
+  const buttons = document.querySelectorAll('#' + qid + '_choices .cbtn');
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if(i === correct) btn.classList.add('correct');
+    else if(i === chosen) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(qid + '_fb');
+  fb.className = 'fbx ' + (chosen === correct ? 'cfb' : 'wfb');
+  fb.textContent = (chosen === correct ? '✅ ' : '❌ ') + feedback;
+}
+
+// ── QUIZ LOGIC ──
+function doQZ(qzid, qi, chosen, correct, feedback, unitN){
+  if(!qst[qzid]) qst[qzid] = { ans: {}, score: 0 };
+  const q = qst[qzid];
+  if(q.ans[qi]) return;
+  q.ans[qi] = true;
+
+  const qqid = qzid + '_q' + qi;
+  const buttons = document.querySelectorAll('#' + qqid + '_choices .cbtn');
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if(i === correct){
+      btn.classList.add('correct');
+    } else if(i === chosen && chosen !== correct){
+      btn.classList.add('wrong');
+    }
+  });
+
+  const fb = document.getElementById(qqid + '_fb');
+  if(chosen === correct){
+    q.score++;
+    fb.className = 'fbx cfb';
+  } else {
+    fb.className = 'fbx wfb';
+  }
+  fb.textContent = (chosen === correct ? '✅ ' : '❌ ') + feedback;
+
+  const total = U[unitN].quiz.length;
+  if(Object.keys(q.ans).length === total){
+    scores[unitN] = q.score;
+    done[unitN] = true;
+    save();
+    updatePB();
+    updateBadges();
+
+    const sc = document.getElementById(qzid + '_sc');
+    if(sc) sc.textContent = q.score + '/' + total;
+
+    const res = document.getElementById(qzid + '_res');
+    if(res){
+      const pct = Math.round(q.score / total * 100);
+      const msg = pct >= 80 ? '🎉 ¡Excelente!' : pct >= 60 ? '📚 ¡Sigue practicando!' : '💪 Repasa las secciones de arriba.';
+      res.style.display = 'block';
+      res.innerHTML = `<h3 style="text-align:center;margin-bottom:8px;">${msg}</h3>
+        <p style="text-align:center;color:var(--muted);">Obtuviste <strong style="color:var(--text)">${q.score} de ${total}</strong> (${pct}%)${pct < 80 ? ' — scroll up and review the sections you missed!' : ' — great work!'}</p>`;
+    }
+  }
+}
+
+// ── PROGRESS ──
+function updatePB(){
+  document.getElementById('pb').style.width = (Object.keys(done).length / 5 * 100) + '%';
+}
+
+function updateBadges(){
+  for(let i = 1; i <= 5; i++){
+    const b = document.getElementById('b' + i);
+    if(!b) continue;
+    if(done[i]){
+      b.textContent = '✅ Quiz done — ' + (scores[i]||0) + '/' + U[i].quiz.length;
+      b.classList.add('done');
+    } else {
+      b.textContent = 'Not started';
+      b.classList.remove('done');
+    }
+  }
+}
+
+updateBadges();
+updatePB();
+</script>
+</body>
+</html>
